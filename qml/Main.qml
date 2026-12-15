@@ -90,7 +90,6 @@ ApplicationWindow {
 
     ScrollView {
         anchors.fill: parent
-        anchors.topMargin: 64
         clip: true
         contentWidth: availableWidth
 
