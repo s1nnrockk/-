@@ -280,7 +280,32 @@ ApplicationWindow {
                 Layout.preferredHeight: currentLesson < 0 ? 190 : 0
                 visible: currentLesson < 0
                 radius: 30
-                color: "#E8DEF8"
+                gradient: Gradient {
+                    GradientStop { position: 0.0; color: "#E6DDFB" }
+                    GradientStop { position: 0.55; color: "#EDE7FC" }
+                    GradientStop { position: 1.0; color: "#DDEBFA" }
+                }
+                clip: true
+
+                Rectangle {
+                    width: 138; height: 138; radius: 69
+                    x: parent.width - 92; y: -42
+                    color: "#FFFFFF"; opacity: 0.20
+                    SequentialAnimation on scale {
+                        loops: Animation.Infinite
+                        NumberAnimation { to: 1.12; duration: 2200; easing.type: Easing.InOutSine }
+                        NumberAnimation { to: 1.0; duration: 2200; easing.type: Easing.InOutSine }
+                    }
+                }
+                Rectangle {
+                    width: 74; height: 74; radius: 37
+                    x: parent.width - 142; y: 112
+                    color: "#B7A2E8"; opacity: 0.22
+                    SequentialAnimation on rotation {
+                        loops: Animation.Infinite
+                        NumberAnimation { to: 360; duration: 14000; easing.type: Easing.Linear }
+                    }
+                }
 
                 Repeater {
                     model: 12
@@ -313,13 +338,13 @@ ApplicationWindow {
                     Label {
                         text: "Здравствуйте! ♥"
                         color: "#332747"
-                        font.pixelSize: 27
+                        font.pixelSize: 29
                         font.weight: Font.Bold
                     }
                     Label {
-                        text: "Давайте научимся пользоваться\nтелевизором вместе."
+                        text: "Освоим телевизор спокойно,\nпо одному простому шагу."
                         color: "#51445F"
-                        font.pixelSize: 17
+                        font.pixelSize: 18
                         wrapMode: Text.WordWrap
                         Layout.fillWidth: true
                     }
@@ -340,9 +365,9 @@ ApplicationWindow {
                 spacing: 10
 
                 Label {
-                    text: "Чему научимся"
+                    text: "Выберите, чему хотите научиться"
                     color: "#292533"
-                    font.pixelSize: 22
+                    font.pixelSize: 21
                     font.weight: Font.Bold
                     Layout.bottomMargin: 2
                 }
@@ -350,8 +375,16 @@ ApplicationWindow {
                 Repeater {
                     model: lessons
                     delegate: ItemDelegate {
-                        scale: pressed ? 0.975 : 1.0
-                        Behavior on scale { NumberAnimation { duration: 130; easing.type: Easing.OutCubic } }
+                        property real introScale: 0.92
+                        opacity: introScale
+                        scale: pressed ? 0.975 : introScale
+                        Component.onCompleted: entrance.start()
+                        ParallelAnimation {
+                            id: entrance
+                            NumberAnimation { target: parent; property: "opacity"; from: 0; to: 1; duration: 360; easing.type: Easing.OutCubic }
+                            NumberAnimation { target: parent; property: "introScale"; from: 0.92; to: 1; duration: 420; easing.type: Easing.OutBack }
+                        }
+                        Behavior on scale { NumberAnimation { duration: 150; easing.type: Easing.OutCubic } }
                         Layout.fillWidth: true
                         Layout.preferredHeight: 88
                         padding: 0
