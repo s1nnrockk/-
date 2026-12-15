@@ -454,7 +454,7 @@ ApplicationWindow {
                         spacing: 14
                         Label {
                             text: "?"
-                            color: "#22232D"
+                            color: "#F4F0FA"
                             font.pixelSize: 34
                             font.weight: Font.Bold
                         }
@@ -463,7 +463,7 @@ ApplicationWindow {
                             spacing: 3
                             Label {
                                 text: "Нужна помощь?"
-                                color: "#22232D"
+                                color: "#F4F0FA"
                                 font.pixelSize: 18
                                 font.weight: Font.Bold
                             }
@@ -664,7 +664,7 @@ ApplicationWindow {
                         }
                         contentItem: Label {
                             text: parent.text
-                            color: "#22232D"
+                            color: "#FFFFFF"
                             font: parent.font
                             horizontalAlignment: Text.AlignHCenter
                             verticalAlignment: Text.AlignVCenter
