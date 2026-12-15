@@ -440,7 +440,7 @@ ApplicationWindow {
                     visible: searchQuery.length > 0 && !hasSearchResults()
                     Layout.fillWidth: true
                     text: "Ничего не найдено. Попробуйте другое слово."
-                    color: "#B5ADBF"
+                    color: "#D2CDDA"
                     font.pixelSize: 15
                     wrapMode: Text.WordWrap
                     padding: 18
@@ -453,7 +453,7 @@ ApplicationWindow {
                     Layout.bottomMargin: 2
                     Label {
                         text: searchQuery.length > 0 ? "РЕЗУЛЬТАТЫ ПОИСКА" : "ВСЕ УРОКИ"
-                        color: "#A99DBB"
+                        color: "#D2CDDA"
                         font.pixelSize: 12
                         font.weight: Font.Bold
                         font.letterSpacing: 1.2
@@ -495,8 +495,8 @@ ApplicationWindow {
                         onClicked: openLesson(index)
 
                         background: Rectangle {
-                            radius: 24
-                            color: "#22232D"
+                            radius: 18
+                            color: "#252632"
                             border.color: parent.pressed ? "#B69CFF" : "#41404F"
                             border.width: parent.pressed ? 2 : 1
                             Behavior on border.color { ColorAnimation { duration: 140 } }
@@ -507,7 +507,7 @@ ApplicationWindow {
                             Rectangle {
                                 Layout.preferredWidth: 58
                                 Layout.preferredHeight: 58
-                                radius: 20
+                                radius: index % 4 === 0 ? 29 : index % 4 === 1 ? 11 : index % 4 === 2 ? 21 : 5
                                 color: model.color
                                 Label {
                                     anchors.centerIn: parent
@@ -617,7 +617,7 @@ ApplicationWindow {
                 Rectangle {
                     Layout.fillWidth: true
                     Layout.preferredHeight: 112
-                    radius: 28
+                    radius: 18
                     color: currentLesson >= 0 ? lessons.get(currentLesson).color : "#E8DEF8"
                     Label {
                         anchors.centerIn: parent
@@ -672,8 +672,9 @@ ApplicationWindow {
                     implicitHeight: Math.max(270, stepContent.implicitHeight + 48)
                     radius: 30
                     color: currentStep < activeSteps.length && stepText.startsWith("Важно:")
-                           ? "#FFF2D6" : "#FFFFFF"
-                    border.color: "#393744"
+                           ? "#FFF0C2" : "#292A36"
+                    border.color: currentStep < activeSteps.length && stepText.startsWith("Важно:")
+                                 ? "#D5A94F" : "#555365"
                     border.width: 1
                     scale: 1
                     opacity: 1
@@ -696,11 +697,11 @@ ApplicationWindow {
                             Layout.preferredWidth: 62
                             Layout.preferredHeight: 62
                             radius: 22
-                            color: stepText.startsWith("Важно:") ? "#F5D99A" : "#E8DEF8"
+                            color: stepText.startsWith("Важно:") ? "#F2C96D" : "#6650A4"
                             Label {
                                 anchors.centerIn: parent
                                 text: stepText.startsWith("Важно:") ? "!" : String(currentStep + 1)
-                                color: "#E2D4FF"
+                                color: stepText.startsWith("Важно:") ? "#34250A" : "#FFFFFF"
                                 font.pixelSize: 27
                                 font.weight: Font.Bold
                             }
@@ -709,7 +710,7 @@ ApplicationWindow {
                         Label {
                             Layout.fillWidth: true
                             text: stepText
-                            color: "#EEEAF4"
+                            color: stepText.startsWith("Важно:") ? "#382A12" : "#FFFFFF"
                             font.pixelSize: 20
                             lineHeight: 1.35
                             wrapMode: Text.WordWrap
@@ -720,7 +721,7 @@ ApplicationWindow {
                             text: currentStep === activeSteps.length - 1
                                   ? "Это последний шаг. Вы почти у цели!"
                                   : "Не торопитесь. Когда выполните этот шаг, нажмите «Далее»."
-                            color: "#A79EAF"
+                            color: stepText.startsWith("Важно:") ? "#66532D" : "#D0CBD8"
                             font.pixelSize: 14
                             wrapMode: Text.WordWrap
                         }
