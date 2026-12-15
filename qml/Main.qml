@@ -16,6 +16,7 @@ ApplicationWindow {
     Material.primary: "#B69CFF"
 
     property int currentLesson: -1
+    property string searchQuery: ""
     property int currentStep: 0
     property var activeSteps: currentLesson >= 0 ? lessons.get(currentLesson).steps.split("\n\n") : []
     property string stepText: activeSteps.length > 0 ? activeSteps[Math.min(currentStep, activeSteps.length - 1)] : ""
@@ -224,6 +225,24 @@ ApplicationWindow {
         }
     }
 
+    function lessonMatches(title, subtitle) {
+        var q = searchQuery.trim()
+        if (q.length === 0)
+            return true
+        q = q.toLocaleLowerCase()
+        return title.toLocaleLowerCase().indexOf(q) !== -1
+                || subtitle.toLocaleLowerCase().indexOf(q) !== -1
+    }
+
+    function hasSearchResults() {
+        for (var i = 0; i < lessons.count; ++i) {
+            var item = lessons.get(i)
+            if (lessonMatches(item.title, item.subtitle))
+                return true
+        }
+        return false
+    }
+
     function openLesson(index) {
         currentLesson = index
         currentStep = 0
@@ -372,9 +391,66 @@ ApplicationWindow {
                     Layout.bottomMargin: 2
                 }
 
+                RowLayout {
+                    Layout.fillWidth: true
+                    spacing: 8
+
+                    TextField {
+                        id: lessonSearch
+                        Layout.fillWidth: true
+                        Layout.preferredHeight: 56
+                        placeholderText: "Найти урок… например, звук"
+                        placeholderTextColor: "#91899E"
+                        color: "#F4F0FA"
+                        font.pixelSize: 16
+                        leftPadding: 18
+                        rightPadding: 14
+                        onTextChanged: searchQuery = text
+                        background: Rectangle {
+                            radius: 19
+                            color: "#22232D"
+                            border.color: lessonSearch.activeFocus ? "#A88BFF" : "#393744"
+                            border.width: lessonSearch.activeFocus ? 2 : 1
+                            Behavior on border.color { ColorAnimation { duration: 160 } }
+                        }
+                    }
+
+                    Button {
+                        Layout.preferredWidth: 54
+                        Layout.preferredHeight: 54
+                        text: "×"
+                        font.pixelSize: 25
+                        visible: searchQuery.length > 0
+                        onClicked: {
+                            lessonSearch.clear()
+                            lessonSearch.focus = false
+                        }
+                        background: Rectangle { radius: 18; color: "#373044" }
+                        contentItem: Label {
+                            text: parent.text
+                            color: "#E8DFFF"
+                            font: parent.font
+                            horizontalAlignment: Text.AlignHCenter
+                            verticalAlignment: Text.AlignVCenter
+                        }
+                    }
+                }
+
+                Label {
+                    visible: searchQuery.length > 0 && !hasSearchResults()
+                    Layout.fillWidth: true
+                    text: "Ничего не найдено. Попробуйте другое слово."
+                    color: "#B5ADBF"
+                    font.pixelSize: 15
+                    wrapMode: Text.WordWrap
+                    padding: 18
+                    background: Rectangle { radius: 18; color: "#22232D" }
+                }
+
                 Repeater {
                     model: lessons
                     delegate: ItemDelegate {
+                        visible: lessonMatches(model.title, model.subtitle)
                         property real introScale: 0.92
                         opacity: introScale
                         scale: pressed ? 0.975 : introScale
