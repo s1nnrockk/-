@@ -16,6 +16,7 @@ ApplicationWindow {
     Material.primary: "#6750A4"
 
     property int currentLesson: -1
+    property var activeSteps: currentLesson >= 0 ? lessons.get(currentLesson).steps.split("\\n\\n") : []
 
     ListModel {
         id: lessons
@@ -299,23 +300,47 @@ ApplicationWindow {
                     }
                 }
 
-                Rectangle {
-                    Layout.fillWidth: true
-                    radius: 26
-                    color: "#FFFFFF"
-                    border.color: "#ECE8F2"
-                    border.width: 1
-                    implicitHeight: lessonText.implicitHeight + 44
+                Repeater {
+                    model: activeSteps
+                    delegate: Rectangle {
+                        Layout.fillWidth: true
+                        implicitHeight: Math.max(82, stepLabel.implicitHeight + 30)
+                        radius: 22
+                        color: index === activeSteps.length - 1 && modelData.startsWith("Важно:")
+                               ? "#FFF3D9" : "#FFFFFF"
+                        border.color: "#ECE8F2"
+                        border.width: 1
 
-                    Label {
-                        id: lessonText
-                        anchors.fill: parent
-                        anchors.margins: 22
-                        text: currentLesson >= 0 ? lessons.get(currentLesson).steps : ""
-                        color: "#393441"
-                        font.pixelSize: 19
-                        lineHeight: 1.35
-                        wrapMode: Text.WordWrap
+                        RowLayout {
+                            anchors.fill: parent
+                            anchors.margins: 16
+                            spacing: 14
+
+                            Rectangle {
+                                Layout.preferredWidth: 42
+                                Layout.preferredHeight: 42
+                                radius: 15
+                                color: index === activeSteps.length - 1 && modelData.startsWith("Важно:")
+                                       ? "#F5D99A" : "#E8DEF8"
+                                Label {
+                                    anchors.centerIn: parent
+                                    text: modelData.startsWith("Важно:") ? "!" : String(index + 1)
+                                    color: "#4A376B"
+                                    font.pixelSize: 18
+                                    font.weight: Font.Bold
+                                }
+                            }
+
+                            Label {
+                                id: stepLabel
+                                Layout.fillWidth: true
+                                text: modelData
+                                color: "#393441"
+                                font.pixelSize: 18
+                                lineHeight: 1.25
+                                wrapMode: Text.WordWrap
+                            }
+                        }
                     }
                 }
 
@@ -344,7 +369,7 @@ ApplicationWindow {
                     Layout.preferredHeight: 58
                     text: "Повторить объяснение"
                     font.pixelSize: 17
-                    onClicked: lessonText.text = lessons.get(currentLesson).steps
+                    onClicked: activeSteps = lessons.get(currentLesson).steps.split("\\n\\n")
                     background: Rectangle {
                         radius: 22
                         color: "#E8DEF8"
