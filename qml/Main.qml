@@ -1,0 +1,374 @@
+import QtQuick
+import QtQuick.Controls
+import QtQuick.Controls.Material
+import QtQuick.Layouts
+
+ApplicationWindow {
+    id: window
+    visible: true
+    width: 412
+    height: 900
+    title: "ТВ Бабушка"
+    color: "#F7F5FC"
+
+    Material.theme: Material.Light
+    Material.accent: "#6750A4"
+    Material.primary: "#6750A4"
+
+    property int currentLesson: -1
+
+    ListModel {
+        id: lessons
+        ListElement {
+            title: "Включить телевизор"
+            subtitle: "Найдём кнопку питания"
+            symbol: "⏻"
+            color: "#E8DEF8"
+            ink: "#4A376B"
+            steps: "Возьмите пульт в руку.\n\nНайдите кнопку с символом ⏻. Обычно она находится в верхней части пульта.\n\nНажмите её один раз и подождите несколько секунд."
+        }
+        ListElement {
+            title: "Изменить громкость"
+            subtitle: "Сделаем звук громче или тише"
+            symbol: "♫"
+            color: "#DCE8FF"
+            ink: "#294B7A"
+            steps: "Найдите на пульте кнопки VOL + и VOL −.\n\nНажимайте VOL +, чтобы сделать звук громче.\n\nНажимайте VOL −, чтобы сделать звук тише."
+        }
+        ListElement {
+            title: "Переключить канал"
+            subtitle: "Перейдём на другую передачу"
+            symbol: "▣"
+            color: "#F9E2E7"
+            ink: "#7A3545"
+            steps: "Найдите кнопки PROG + и PROG −.\n\nНажмите PROG +, чтобы перейти на следующий канал.\n\nНажмите PROG −, чтобы вернуться назад."
+        }
+        ListElement {
+            title: "Открыть YouTube"
+            subtitle: "Посмотрим видео"
+            symbol: "▶"
+            color: "#FCE8D5"
+            ink: "#75451F"
+            steps: "Найдите кнопку YouTube на пульте.\n\nНажмите её один раз.\n\nПодождите, пока приложение откроется. Если появится меню, выберите нужное видео стрелками и нажмите OK."
+        }
+        ListElement {
+            title: "Вернуться к телевизору"
+            subtitle: "Закроем приложение и найдём каналы"
+            symbol: "⌂"
+            color: "#DCEFE5"
+            ink: "#315B45"
+            steps: "Найдите кнопку TV или кнопку с домиком HOME.\n\nНажмите её, чтобы открыть главное меню телевизора.\n\nЧтобы вернуться к обычным каналам, выберите пункт ТВ или Live TV, если он есть."
+        }
+    }
+
+    function openLesson(index) {
+        currentLesson = index
+    }
+
+    header: ToolBar {
+        height: 64
+        background: Rectangle { color: "#F7F5FC" }
+        RowLayout {
+            anchors.fill: parent
+            anchors.leftMargin: 22
+            anchors.rightMargin: 22
+            Label {
+                text: "ТВ помощник"
+                font.pixelSize: 21
+                font.weight: Font.DemiBold
+                color: "#292533"
+                Layout.fillWidth: true
+            }
+            Label {
+                text: "SONY"
+                font.pixelSize: 13
+                font.weight: Font.Bold
+                color: "#6750A4"
+            }
+        }
+    }
+
+    ScrollView {
+        anchors.fill: parent
+        anchors.topMargin: 64
+        clip: true
+        contentWidth: availableWidth
+
+        ColumnLayout {
+            width: parent.width
+            spacing: 18
+
+            Item { Layout.preferredHeight: 2 }
+
+            Rectangle {
+                Layout.fillWidth: true
+                Layout.leftMargin: 18
+                Layout.rightMargin: 18
+                Layout.preferredHeight: currentLesson < 0 ? 190 : 0
+                visible: currentLesson < 0
+                radius: 30
+                color: "#E8DEF8"
+
+                ColumnLayout {
+                    anchors.fill: parent
+                    anchors.margins: 22
+                    spacing: 8
+
+                    Label {
+                        text: "Здравствуйте! ♥"
+                        color: "#332747"
+                        font.pixelSize: 27
+                        font.weight: Font.Bold
+                    }
+                    Label {
+                        text: "Давайте научимся пользоваться\nтелевизором вместе."
+                        color: "#51445F"
+                        font.pixelSize: 17
+                        wrapMode: Text.WordWrap
+                        Layout.fillWidth: true
+                    }
+                    Label {
+                        text: "Не спешите. Всё обязательно получится."
+                        color: "#6750A4"
+                        font.pixelSize: 14
+                        font.weight: Font.Medium
+                    }
+                }
+            }
+
+            ColumnLayout {
+                visible: currentLesson < 0
+                Layout.fillWidth: true
+                Layout.leftMargin: 20
+                Layout.rightMargin: 20
+                spacing: 10
+
+                Label {
+                    text: "Чему научимся"
+                    color: "#292533"
+                    font.pixelSize: 22
+                    font.weight: Font.Bold
+                    Layout.bottomMargin: 2
+                }
+
+                Repeater {
+                    model: lessons
+                    delegate: ItemDelegate {
+                        Layout.fillWidth: true
+                        Layout.preferredHeight: 88
+                        padding: 0
+                        onClicked: openLesson(index)
+
+                        background: Rectangle {
+                            radius: 24
+                            color: "#FFFFFF"
+                            border.color: "#ECE8F2"
+                            border.width: 1
+                        }
+
+                        contentItem: RowLayout {
+                            spacing: 14
+                            Rectangle {
+                                Layout.preferredWidth: 58
+                                Layout.preferredHeight: 58
+                                radius: 20
+                                color: model.color
+                                Label {
+                                    anchors.centerIn: parent
+                                    text: model.symbol
+                                    color: model.ink
+                                    font.pixelSize: 28
+                                    font.weight: Font.Bold
+                                }
+                            }
+                            ColumnLayout {
+                                Layout.fillWidth: true
+                                spacing: 4
+                                Label {
+                                    text: model.title
+                                    color: "#292533"
+                                    font.pixelSize: 17
+                                    font.weight: Font.DemiBold
+                                    wrapMode: Text.WordWrap
+                                    Layout.fillWidth: true
+                                }
+                                Label {
+                                    text: model.subtitle
+                                    color: "#716B78"
+                                    font.pixelSize: 13
+                                    wrapMode: Text.WordWrap
+                                    Layout.fillWidth: true
+                                }
+                            }
+                            Label {
+                                text: "›"
+                                color: "#6750A4"
+                                font.pixelSize: 30
+                                Layout.rightMargin: 12
+                            }
+                        }
+                    }
+                }
+
+                Rectangle {
+                    Layout.fillWidth: true
+                    Layout.preferredHeight: 104
+                    radius: 26
+                    color: "#6750A4"
+                    Layout.topMargin: 4
+
+                    RowLayout {
+                        anchors.fill: parent
+                        anchors.margins: 18
+                        spacing: 14
+                        Label {
+                            text: "?"
+                            color: "#FFFFFF"
+                            font.pixelSize: 34
+                            font.weight: Font.Bold
+                        }
+                        ColumnLayout {
+                            Layout.fillWidth: true
+                            spacing: 3
+                            Label {
+                                text: "Нужна помощь?"
+                                color: "#FFFFFF"
+                                font.pixelSize: 18
+                                font.weight: Font.Bold
+                            }
+                            Label {
+                                text: "Здесь можно спокойно повторить урок."
+                                color: "#F0EAFB"
+                                font.pixelSize: 13
+                                wrapMode: Text.WordWrap
+                                Layout.fillWidth: true
+                            }
+                        }
+                    }
+                }
+            }
+
+            ColumnLayout {
+                visible: currentLesson >= 0
+                Layout.fillWidth: true
+                Layout.leftMargin: 20
+                Layout.rightMargin: 20
+                spacing: 16
+
+                Button {
+                    text: "←  Назад к урокам"
+                    flat: true
+                    onClicked: currentLesson = -1
+                    contentItem: Label {
+                        text: parent.text
+                        color: "#6750A4"
+                        font.pixelSize: 16
+                        font.weight: Font.DemiBold
+                        verticalAlignment: Text.AlignVCenter
+                    }
+                    background: Rectangle { color: "transparent" }
+                }
+
+                Label {
+                    text: currentLesson >= 0 ? lessons.get(currentLesson).title : ""
+                    color: "#292533"
+                    font.pixelSize: 27
+                    font.weight: Font.Bold
+                    wrapMode: Text.WordWrap
+                    Layout.fillWidth: true
+                }
+
+                Rectangle {
+                    Layout.fillWidth: true
+                    Layout.preferredHeight: 112
+                    radius: 28
+                    color: currentLesson >= 0 ? lessons.get(currentLesson).color : "#E8DEF8"
+                    Label {
+                        anchors.centerIn: parent
+                        text: currentLesson >= 0 ? lessons.get(currentLesson).symbol : ""
+                        color: currentLesson >= 0 ? lessons.get(currentLesson).ink : "#4A376B"
+                        font.pixelSize: 54
+                        font.weight: Font.Bold
+                    }
+                }
+
+                Rectangle {
+                    Layout.fillWidth: true
+                    radius: 26
+                    color: "#FFFFFF"
+                    border.color: "#ECE8F2"
+                    border.width: 1
+                    implicitHeight: lessonText.implicitHeight + 44
+
+                    Label {
+                        id: lessonText
+                        anchors.fill: parent
+                        anchors.margins: 22
+                        text: currentLesson >= 0 ? lessons.get(currentLesson).steps : ""
+                        color: "#393441"
+                        font.pixelSize: 19
+                        lineHeight: 1.35
+                        wrapMode: Text.WordWrap
+                    }
+                }
+
+                Button {
+                    Layout.fillWidth: true
+                    Layout.preferredHeight: 66
+                    text: "Я попробую!"
+                    font.pixelSize: 19
+                    font.weight: Font.Bold
+                    onClicked: doneDialog.open()
+                    background: Rectangle {
+                        radius: 24
+                        color: "#6750A4"
+                    }
+                    contentItem: Label {
+                        text: parent.text
+                        color: "#FFFFFF"
+                        font: parent.font
+                        horizontalAlignment: Text.AlignHCenter
+                        verticalAlignment: Text.AlignVCenter
+                    }
+                }
+
+                Button {
+                    Layout.fillWidth: true
+                    Layout.preferredHeight: 58
+                    text: "Повторить объяснение"
+                    font.pixelSize: 17
+                    onClicked: lessonText.text = lessons.get(currentLesson).steps
+                    background: Rectangle {
+                        radius: 22
+                        color: "#E8DEF8"
+                    }
+                    contentItem: Label {
+                        text: parent.text
+                        color: "#4A376B"
+                        font: parent.font
+                        horizontalAlignment: Text.AlignHCenter
+                        verticalAlignment: Text.AlignVCenter
+                    }
+                }
+            }
+
+            Item { Layout.preferredHeight: 24 }
+        }
+    }
+
+    Dialog {
+        id: doneDialog
+        anchors.centerIn: parent
+        width: Math.min(window.width - 40, 340)
+        modal: true
+        title: "Отлично! ♥"
+        standardButtons: Dialog.Ok
+        Label {
+            width: parent.width
+            text: "Вы молодец! Если получилось не сразу — ничего страшного. Можно попробовать ещё раз."
+            wrapMode: Text.WordWrap
+            font.pixelSize: 17
+            color: "#393441"
+        }
+    }
+}
