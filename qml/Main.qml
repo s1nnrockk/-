@@ -16,7 +16,9 @@ ApplicationWindow {
     Material.primary: "#6750A4"
 
     property int currentLesson: -1
+    property int currentStep: 0
     property var activeSteps: currentLesson >= 0 ? lessons.get(currentLesson).steps.split("\n\n") : []
+    property string stepText: activeSteps.length > 0 ? activeSteps[Math.min(currentStep, activeSteps.length - 1)] : ""
 
     ListModel {
         id: lessons
@@ -224,6 +226,17 @@ ApplicationWindow {
 
     function openLesson(index) {
         currentLesson = index
+        currentStep = 0
+    }
+
+    function moveStep(direction) {
+        var next = currentStep + direction
+        if (next >= 0 && next < activeSteps.length) {
+            currentStep = next
+            stepCard.opacity = 0.35
+            stepCard.scale = 0.975
+            stepAnimation.restart()
+        }
     }
 
     header: ToolBar {
@@ -477,83 +490,173 @@ ApplicationWindow {
                     }
                 }
 
-                Repeater {
-                    model: activeSteps
-                    delegate: Rectangle {
+                ColumnLayout {
+                    Layout.fillWidth: true
+                    spacing: 12
+
+                    RowLayout {
                         Layout.fillWidth: true
-                        implicitHeight: Math.max(82, stepLabel.implicitHeight + 30)
-                        radius: 22
-                        color: index === activeSteps.length - 1 && modelData.startsWith("Важно:")
-                               ? "#FFF3D9" : "#FFFFFF"
-                        border.color: "#ECE8F2"
-                        border.width: 1
+                        Label {
+                            text: "ШАГ " + (currentStep + 1) + " ИЗ " + activeSteps.length
+                            color: "#6750A4"
+                            font.pixelSize: 13
+                            font.weight: Font.Bold
+                            Layout.fillWidth: true
+                        }
+                        Label {
+                            text: Math.round((currentStep + 1) / Math.max(1, activeSteps.length) * 100) + "%"
+                            color: "#716B78"
+                            font.pixelSize: 13
+                            font.weight: Font.DemiBold
+                        }
+                    }
 
-                        RowLayout {
-                            anchors.fill: parent
-                            anchors.margins: 16
-                            spacing: 14
+                    Rectangle {
+                        Layout.fillWidth: true
+                        Layout.preferredHeight: 9
+                        radius: 5
+                        color: "#E9E3F2"
+                        clip: true
+                        Rectangle {
+                            width: parent.width * (currentStep + 1) / Math.max(1, activeSteps.length)
+                            height: parent.height
+                            radius: 5
+                            color: "#8065C5"
+                            Behavior on width { NumberAnimation { duration: 300; easing.type: Easing.OutCubic } }
+                        }
+                    }
+                }
 
-                            Rectangle {
-                                Layout.preferredWidth: 42
-                                Layout.preferredHeight: 42
-                                radius: 15
-                                color: index === activeSteps.length - 1 && modelData.startsWith("Важно:")
-                                       ? "#F5D99A" : "#E8DEF8"
-                                Label {
-                                    anchors.centerIn: parent
-                                    text: modelData.startsWith("Важно:") ? "!" : String(index + 1)
-                                    color: "#4A376B"
-                                    font.pixelSize: 18
-                                    font.weight: Font.Bold
-                                }
-                            }
+                Rectangle {
+                    id: stepCard
+                    Layout.fillWidth: true
+                    Layout.minimumHeight: 270
+                    implicitHeight: Math.max(270, stepContent.implicitHeight + 48)
+                    radius: 30
+                    color: currentStep < activeSteps.length && stepText.startsWith("Важно:")
+                           ? "#FFF2D6" : "#FFFFFF"
+                    border.color: "#EAE4F2"
+                    border.width: 1
+                    scale: 1
+                    opacity: 1
+                    Behavior on scale { NumberAnimation { duration: 260; easing.type: Easing.OutBack } }
+                    Behavior on opacity { NumberAnimation { duration: 180; easing.type: Easing.OutCubic } }
 
+                    SequentialAnimation {
+                        id: stepAnimation
+                        NumberAnimation { target: stepCard; property: "opacity"; to: 1; duration: 220; easing.type: Easing.OutCubic }
+                        NumberAnimation { target: stepCard; property: "scale"; to: 1; duration: 260; easing.type: Easing.OutBack }
+                    }
+
+                    ColumnLayout {
+                        id: stepContent
+                        anchors.fill: parent
+                        anchors.margins: 24
+                        spacing: 18
+
+                        Rectangle {
+                            Layout.preferredWidth: 62
+                            Layout.preferredHeight: 62
+                            radius: 22
+                            color: stepText.startsWith("Важно:") ? "#F5D99A" : "#E8DEF8"
                             Label {
-                                id: stepLabel
-                                Layout.fillWidth: true
-                                text: modelData
-                                color: "#393441"
-                                font.pixelSize: 18
-                                lineHeight: 1.25
-                                wrapMode: Text.WordWrap
+                                anchors.centerIn: parent
+                                text: stepText.startsWith("Важно:") ? "!" : String(currentStep + 1)
+                                color: "#4A376B"
+                                font.pixelSize: 27
+                                font.weight: Font.Bold
                             }
+                        }
+
+                        Label {
+                            Layout.fillWidth: true
+                            text: stepText
+                            color: "#393441"
+                            font.pixelSize: 20
+                            lineHeight: 1.35
+                            wrapMode: Text.WordWrap
+                        }
+
+                        Label {
+                            Layout.fillWidth: true
+                            text: currentStep === activeSteps.length - 1
+                                  ? "Это последний шаг. Вы почти у цели!"
+                                  : "Не торопитесь. Когда выполните этот шаг, нажмите «Далее»."
+                            color: "#81798B"
+                            font.pixelSize: 14
+                            wrapMode: Text.WordWrap
+                        }
+                    }
+                }
+
+                RowLayout {
+                    Layout.fillWidth: true
+                    spacing: 10
+
+                    Button {
+                        Layout.preferredWidth: 112
+                        Layout.preferredHeight: 60
+                        enabled: currentStep > 0
+                        text: "Назад"
+                        font.pixelSize: 16
+                        onClicked: moveStep(-1)
+                        background: Rectangle {
+                            radius: 20
+                            color: parent.enabled ? "#EEE9F6" : "#F4F2F6"
+                        }
+                        contentItem: Label {
+                            text: parent.text
+                            color: parent.enabled ? "#51445F" : "#B8B2C0"
+                            font: parent.font
+                            horizontalAlignment: Text.AlignHCenter
+                            verticalAlignment: Text.AlignVCenter
+                        }
+                    }
+
+                    Button {
+                        Layout.fillWidth: true
+                        Layout.preferredHeight: 60
+                        text: currentStep === activeSteps.length - 1 ? "Завершить ♥" : "Далее  →"
+                        font.pixelSize: 18
+                        font.weight: Font.Bold
+                        onClicked: {
+                            if (currentStep < activeSteps.length - 1)
+                                moveStep(1)
+                            else
+                                doneDialog.open()
+                        }
+                        background: Rectangle {
+                            radius: 20
+                            color: "#6750A4"
+                        }
+                        contentItem: Label {
+                            text: parent.text
+                            color: "#FFFFFF"
+                            font: parent.font
+                            horizontalAlignment: Text.AlignHCenter
+                            verticalAlignment: Text.AlignVCenter
                         }
                     }
                 }
 
                 Button {
                     Layout.fillWidth: true
-                    Layout.preferredHeight: 66
-                    text: "Я попробую!"
-                    font.pixelSize: 19
-                    font.weight: Font.Bold
-                    onClicked: doneDialog.open()
+                    Layout.preferredHeight: 54
+                    text: "Начать урок заново"
+                    font.pixelSize: 16
+                    onClicked: {
+                        currentStep = 0
+                        stepCard.opacity = 0.35
+                        stepCard.scale = 0.975
+                        stepAnimation.restart()
+                    }
                     background: Rectangle {
-                        radius: 24
-                        color: "#6750A4"
+                        radius: 20
+                        color: "#F0EBF8"
                     }
                     contentItem: Label {
                         text: parent.text
-                        color: "#FFFFFF"
-                        font: parent.font
-                        horizontalAlignment: Text.AlignHCenter
-                        verticalAlignment: Text.AlignVCenter
-                    }
-                }
-
-                Button {
-                    Layout.fillWidth: true
-                    Layout.preferredHeight: 58
-                    text: "Повторить объяснение"
-                    font.pixelSize: 17
-                    onClicked: activeSteps = lessons.get(currentLesson).steps.split("\n\n")
-                    background: Rectangle {
-                        radius: 22
-                        color: "#E8DEF8"
-                    }
-                    contentItem: Label {
-                        text: parent.text
-                        color: "#4A376B"
+                        color: "#51445F"
                         font: parent.font
                         horizontalAlignment: Text.AlignHCenter
                         verticalAlignment: Text.AlignVCenter
