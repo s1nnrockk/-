@@ -16,7 +16,7 @@ ApplicationWindow {
     Material.primary: "#6750A4"
 
     property int currentLesson: -1
-    property var activeSteps: currentLesson >= 0 ? lessons.get(currentLesson).steps.split("\\n\\n") : []
+    property var activeSteps: currentLesson >= 0 ? lessons.get(currentLesson).steps.split("\n\n") : []
 
     ListModel {
         id: lessons
@@ -369,7 +369,7 @@ ApplicationWindow {
                     Layout.preferredHeight: 58
                     text: "Повторить объяснение"
                     font.pixelSize: 17
-                    onClicked: activeSteps = lessons.get(currentLesson).steps.split("\\n\\n")
+                    onClicked: activeSteps = lessons.get(currentLesson).steps.split("\n\n")
                     background: Rectangle {
                         radius: 22
                         color: "#E8DEF8"
