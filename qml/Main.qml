@@ -9,11 +9,11 @@ ApplicationWindow {
     width: 412
     height: 900
     title: "ТВ Бабушка"
-    color: "#F7F5FC"
+    color: "#15151D"
 
-    Material.theme: Material.Light
-    Material.accent: "#6750A4"
-    Material.primary: "#6750A4"
+    Material.theme: Material.Dark
+    Material.accent: "#B69CFF"
+    Material.primary: "#B69CFF"
 
     property int currentLesson: -1
     property int currentStep: 0
@@ -26,7 +26,7 @@ ApplicationWindow {
             title: "Включить телевизор"
             subtitle: "Найдём кнопку питания"
             symbol: "⏻"
-            color: "#E8DEF8"
+            color: "#373044"
             ink: "#4A376B"
             steps: "Возьмите пульт в руку.\n\nНайдите кнопку с символом ⏻. Обычно она находится в верхней части пульта.\n\nНажмите её один раз и подождите несколько секунд."
         }
@@ -34,7 +34,7 @@ ApplicationWindow {
             title: "Изменить громкость"
             subtitle: "Сделаем звук громче или тише"
             symbol: "♫"
-            color: "#DCE8FF"
+            color: "#28374D"
             ink: "#294B7A"
             steps: "Найдите на пульте кнопки VOL + и VOL −.\n\nНажимайте VOL +, чтобы сделать звук громче.\n\nНажимайте VOL −, чтобы сделать звук тише."
         }
@@ -42,7 +42,7 @@ ApplicationWindow {
             title: "Переключить канал"
             subtitle: "Перейдём на другую передачу"
             symbol: "▣"
-            color: "#F9E2E7"
+            color: "#432B37"
             ink: "#7A3545"
             steps: "Найдите кнопки PROG + и PROG −.\n\nНажмите PROG +, чтобы перейти на следующий канал.\n\nНажмите PROG −, чтобы вернуться назад."
         }
@@ -50,7 +50,7 @@ ApplicationWindow {
             title: "Научиться управлять меню"
             subtitle: "Стрелки, кнопка OK и возврат назад"
             symbol: "✥"
-            color: "#E2EDEB"
+            color: "#263B39"
             ink: "#315B55"
             steps: "Шаг 1. Нажмите HOME (домик), чтобы открыть главное меню телевизора.\n\nШаг 2. Нажимайте стрелки вверх, вниз, вправо и влево, чтобы передвигаться по пунктам на экране.\n\nШаг 3. Когда нужный пункт выделен, нажмите OK в центре стрелок.\n\nШаг 4. Если открыли не то, нажмите BACK (назад) один раз.\n\nПодсказка: нажимайте кнопки спокойно, по одному разу, и ждите реакции телевизора."
         }
@@ -58,7 +58,7 @@ ApplicationWindow {
             title: "Открыть YouTube"
             subtitle: "Посмотрим видео"
             symbol: "▶"
-            color: "#FCE8D5"
+            color: "#473525"
             ink: "#75451F"
             steps: "Шаг 1. Нажмите кнопку HOME (домик) на пульте.\n\nШаг 2. На экране телевизора откроется главное меню. Найдите раздел Приложения (Apps).\n\nШаг 3. Стрелками на пульте выберите YouTube. Нажмите OK.\n\nШаг 4. Подождите, пока YouTube загрузится. Чтобы выбрать видео, используйте стрелки и кнопку OK.\n\nВажно: не нажимайте отдельную кнопку YouTube на пульте — если она не работает, открывайте приложение через HOME. Названия пунктов меню могут немного отличаться."
         }
@@ -66,7 +66,7 @@ ApplicationWindow {
             title: "Открыть Netflix"
             subtitle: "Найдём приложение через меню телевизора"
             symbol: "N"
-            color: "#F9E2E7"
+            color: "#432B37"
             ink: "#7A3545"
             steps: "Шаг 1. Нажмите кнопку HOME (домик) на пульте.\n\nШаг 2. Найдите раздел Приложения (Apps).\n\nШаг 3. Стрелками выберите Netflix и нажмите OK.\n\nШаг 4. Дождитесь загрузки. Если телевизор попросит войти в аккаунт, остановитесь и попросите близкого помочь.\n\nЕсли Netflix не отображается в списке, возможно, приложение недоступно для этой модели телевизора или его нужно установить."
         }
@@ -74,7 +74,7 @@ ApplicationWindow {
             title: "Пульт не реагирует"
             subtitle: "Проверим самые простые причины"
             symbol: "?"
-            color: "#E2EDEB"
+            color: "#263B39"
             ink: "#315B55"
             steps: "Шаг 1. Подойдите так, чтобы между пультом и телевизором ничего не закрывало путь.\n\nШаг 2. Направьте верхнюю часть пульта на телевизор и нажмите нужную кнопку один раз.\n\nШаг 3. Если реакции нет, попросите близкого проверить батарейки и правильно ли они установлены.\n\nШаг 4. Если пульт всё равно не работает, не разбирайте его самостоятельно — попросите близкого помочь."
         }
@@ -82,7 +82,7 @@ ApplicationWindow {
             title: "Выключить звук"
             subtitle: "Временно выключим и включим звук"
             symbol: "♫"
-            color: "#FCE8D5"
+            color: "#473525"
             ink: "#75451F"
             steps: "Шаг 1. Найдите на пульте кнопку MUTING или кнопку со значком перечёркнутого динамика.\n\nШаг 2. Нажмите её один раз. Звук должен исчезнуть.\n\nШаг 3. Чтобы вернуть звук, нажмите эту же кнопку ещё раз.\n\nЕсли такой кнопки нет, используйте VOL −, чтобы сделать звук тише, и VOL +, чтобы снова сделать громче."
         }
@@ -90,7 +90,7 @@ ApplicationWindow {
             title: "Выбрать HDMI"
             subtitle: "Переключим телевизор на приставку или другое устройство"
             symbol: "▣"
-            color: "#DCE8FF"
+            color: "#28374D"
             ink: "#294B7A"
             steps: "Шаг 1. Найдите кнопку INPUT или SOURCE на пульте. Иногда на ней нарисован прямоугольник со стрелкой.\n\nШаг 2. Нажмите её один раз. На экране появится список источников сигнала.\n\nШаг 3. Стрелками выберите нужный вход, например HDMI 1 или HDMI 2.\n\nШаг 4. Нажмите OK и подождите несколько секунд.\n\nЕсли кнопки INPUT или SOURCE нет, не нажимайте случайные кнопки — попросите близкого показать, где в меню находится выбор входа."
         }
@@ -98,7 +98,7 @@ ApplicationWindow {
             title: "Вернуться к телевизору"
             subtitle: "Закроем приложение и найдём каналы"
             symbol: "⌂"
-            color: "#DCEFE5"
+            color: "#293D34"
             ink: "#315B45"
             steps: "Шаг 1. Нажмите BACK (назад) несколько раз, пока не выйдете из открытого видео или приложения.\n\nШаг 2. Если появилось главное меню, найдите раздел ТВ или Live TV стрелками.\n\nШаг 3. Выберите ТВ и нажмите OK.\n\nЕсли такого пункта нет, нажмите кнопку TV на пульте, если она есть. Названия меню могут отличаться в зависимости от модели телевизора."
         }
@@ -106,7 +106,7 @@ ApplicationWindow {
             title: "Открыть ivi"
             subtitle: "Найдём фильмы и сериалы"
             symbol: "ivi"
-            color: "#F9E2E7"
+            color: "#432B37"
             ink: "#7A3545"
             steps: "Шаг 1. Нажмите HOME (домик) на пульте. Не используйте отдельную кнопку ivi, если она не работает.\n\nШаг 2. Найдите на экране раздел Приложения (Apps).\n\nШаг 3. Стрелками выберите приложение ivi и нажмите OK. Подождите, пока оно откроется.\n\nШаг 4. Выберите фильм или мультфильм стрелками и нажмите OK.\n\nЕсли ivi нет в списке, возможно, приложение не установлено или недоступно на этой модели телевизора. Попросите близкого помочь с установкой."
         }
@@ -114,7 +114,7 @@ ApplicationWindow {
             title: "Пауза и продолжение видео"
             subtitle: "Остановим фильм и включим снова"
             symbol: "Ⅱ"
-            color: "#DCE8FF"
+            color: "#28374D"
             ink: "#294B7A"
             steps: "Шаг 1. Когда фильм идёт, нажмите OK или центральную кнопку пульта один раз. На экране могут появиться кнопки управления.\n\nШаг 2. Выберите значок паузы (Ⅱ) стрелками и нажмите OK. На некоторых приложениях пауза срабатывает сразу от кнопки OK.\n\nШаг 3. Чтобы продолжить просмотр, выберите значок ▶ и нажмите OK.\n\nПодсказка: если не получилось, нажмите BACK один раз и попробуйте снова."
         }
@@ -122,7 +122,7 @@ ApplicationWindow {
             title: "Найти фильм или мультфильм"
             subtitle: "Выберем то, что хочется посмотреть"
             symbol: "⌕"
-            color: "#E2EDEB"
+            color: "#263B39"
             ink: "#315B55"
             steps: "Шаг 1. Откройте нужное приложение, например YouTube или ivi.\n\nШаг 2. Найдите значок лупы или слово Поиск. Перемещайтесь стрелками и нажмите OK.\n\nШаг 3. Если на экране появилась клавиатура, выбирайте буквы стрелками и нажимайте OK.\n\nШаг 4. Выберите подходящий результат и нажмите OK.\n\nЕсли вводить название неудобно, можно выбрать фильм из разделов на главной странице приложения."
         }
@@ -130,7 +130,7 @@ ApplicationWindow {
             title: "Если видео не загружается"
             subtitle: "Проверим подключение к интернету"
             symbol: "⌁"
-            color: "#FCE8D5"
+            color: "#473525"
             ink: "#75451F"
             steps: "Шаг 1. Подождите немного: иногда видео загружается не сразу.\n\nШаг 2. Нажмите BACK один раз и попробуйте открыть видео ещё раз.\n\nШаг 3. Если появляется сообщение об отсутствии сети, телевизор может быть отключён от Wi-Fi.\n\nШаг 4. Попросите близкого проверить подключение телевизора к домашнему Wi-Fi. Не меняйте настройки сети самостоятельно, если не уверены."
         }
@@ -138,7 +138,7 @@ ApplicationWindow {
             title: "Правильно выйти из приложения"
             subtitle: "Вернёмся на главный экран телевизора"
             symbol: "⌂"
-            color: "#DCEFE5"
+            color: "#293D34"
             ink: "#315B45"
             steps: "Шаг 1. Нажмите BACK (назад) один или несколько раз, чтобы закрыть меню или выйти из просмотра.\n\nШаг 2. Если хотите вернуться на главный экран, нажмите HOME (домик).\n\nШаг 3. На главном экране можно выбрать другое приложение или раздел ТВ.\n\nНе отключайте телевизор из розетки для выхода из приложения."
         }
@@ -146,7 +146,7 @@ ApplicationWindow {
             title: "Настроить таймер сна"
             subtitle: "Чтобы телевизор выключился сам"
             symbol: "◷"
-            color: "#E8DEF8"
+            color: "#373044"
             ink: "#4A376B"
             steps: "Шаг 1. Нажмите HOME и найдите Настройки (Settings).\n\nШаг 2. Найдите раздел Таймеры (Timers) или Таймер сна (Sleep Timer). Название зависит от модели.\n\nШаг 3. Выберите время, через которое телевизор должен выключиться, и нажмите OK.\n\nШаг 4. Чтобы отменить таймер, вернитесь в этот раздел и выберите Выкл. Если не нашли нужный пункт, попросите близкого помочь."
         }
@@ -154,7 +154,7 @@ ApplicationWindow {
             title: "Включить субтитры"
             subtitle: "Если хочется читать слова из фильма"
             symbol: "CC"
-            color: "#DCE8FF"
+            color: "#28374D"
             ink: "#294B7A"
             steps: "Шаг 1. Во время просмотра нажмите OK, чтобы показать панель управления видео.\n\nШаг 2. Найдите значок CC, Субтитры или значок диалога. Иногда этот пункт находится в настройках самого приложения.\n\nШаг 3. Выберите нужный язык стрелками и нажмите OK.\n\nШаг 4. Чтобы убрать субтитры, откройте этот пункт снова и выберите Выкл. Не во всех фильмах доступны субтитры."
         }
@@ -162,7 +162,7 @@ ApplicationWindow {
             title: "Изменить режим изображения"
             subtitle: "Выберем комфортную картинку"
             symbol: "☼"
-            color: "#FCE8D5"
+            color: "#473525"
             ink: "#75451F"
             steps: "Шаг 1. Нажмите HOME и откройте Настройки (Settings).\n\nШаг 2. Найдите Изображение (Picture) или Экран.\n\nШаг 3. Если доступны режимы Стандартный, Кино или Яркий, выберите тот, который нравится.\n\nШаг 4. Если не уверены, оставьте прежние настройки. Названия пунктов отличаются у разных моделей Sony."
         }
@@ -170,7 +170,7 @@ ApplicationWindow {
             title: "Проверить подключение к Wi-Fi"
             subtitle: "Если приложения не открываются"
             symbol: "⌁"
-            color: "#E2EDEB"
+            color: "#263B39"
             ink: "#315B55"
             steps: "Шаг 1. Если YouTube или ivi не загружается, телевизор мог потерять подключение к интернету.\n\nШаг 2. Нажмите HOME и откройте Настройки (Settings).\n\nШаг 3. Найдите Сеть (Network) или Интернет и посмотрите, подключён ли телевизор к Wi-Fi.\n\nШаг 4. Если сеть отключена или телевизор просит пароль, попросите близкого помочь. Не меняйте пароль самостоятельно."
         }
@@ -178,7 +178,7 @@ ApplicationWindow {
             title: "Перемотать фильм"
             subtitle: "Пауза, продолжение и поиск нужного места"
             symbol: "▶"
-            color: "#F9E2E7"
+            color: "#432B37"
             ink: "#7A3545"
             steps: "Шаг 1. Во время просмотра нажмите OK, чтобы открыть панель управления.\n\nШаг 2. Выберите Пауза (Ⅱ), чтобы остановить видео, или Воспроизведение (▶), чтобы продолжить.\n\nШаг 3. Для перемотки используйте значки перемотки или полосу времени, если они есть на экране.\n\nШаг 4. В разных приложениях управление может отличаться. Если запутались, нажмите BACK один раз."
         }
@@ -186,7 +186,7 @@ ApplicationWindow {
             title: "Нет звука"
             subtitle: "Проверим громкость и отключение звука"
             symbol: "♫"
-            color: "#FCE8D5"
+            color: "#473525"
             ink: "#75451F"
             steps: "Шаг 1. Нажмите VOL + несколько раз, чтобы проверить громкость.\n\nШаг 2. Проверьте, не включено ли отключение звука кнопкой MUTING. Нажмите её один раз, если звук выключен.\n\nШаг 3. Если подключена приставка или колонки, убедитесь, что они включены.\n\nШаг 4. Если звука всё равно нет, не меняйте сложные настройки — попросите близкого помочь."
         }
@@ -194,7 +194,7 @@ ApplicationWindow {
             title: "Нет изображения"
             subtitle: "Если экран чёрный или написано Нет сигнала"
             symbol: "▣"
-            color: "#DCE8FF"
+            color: "#28374D"
             ink: "#294B7A"
             steps: "Шаг 1. Убедитесь, что телевизор включён. Нажмите POWER один раз и подождите.\n\nШаг 2. Если написано Нет сигнала, возможно, выбран неправильный вход. Нажмите INPUT или SOURCE.\n\nШаг 3. Если пользуетесь приставкой, попросите близкого проверить, включена ли она и подключён ли кабель.\n\nШаг 4. Не вытаскивайте кабели из розетки самостоятельно. Если экран остаётся чёрным, обратитесь за помощью."
         }
@@ -202,7 +202,7 @@ ApplicationWindow {
             title: "Переключиться между приложениями"
             subtitle: "Например, с ivi на YouTube"
             symbol: "▦"
-            color: "#E2EDEB"
+            color: "#263B39"
             ink: "#315B55"
             steps: "Шаг 1. Нажмите HOME (домик), чтобы открыть главное меню телевизора.\n\nШаг 2. Найдите раздел Приложения (Apps).\n\nШаг 3. Стрелками выберите другое приложение, например ivi или YouTube, и нажмите OK.\n\nШаг 4. Подождите, пока новое приложение откроется. Если старое видео продолжает звучать, сначала нажмите BACK, чтобы выйти из него."
         }
@@ -210,7 +210,7 @@ ApplicationWindow {
             title: "Вернуться к обычным телеканалам"
             subtitle: "Выйдем из приложений и вернёмся к ТВ"
             symbol: "⌂"
-            color: "#DCEFE5"
+            color: "#293D34"
             ink: "#315B45"
             steps: "Шаг 1. Нажмите HOME (домик).\n\nШаг 2. Найдите раздел ТВ, Live TV или Каналы. Название зависит от модели телевизора.\n\nШаг 3. Выберите этот раздел стрелками и нажмите OK.\n\nЕсли такого пункта нет, нажмите кнопку TV на пульте, если она есть. Если не получается, попросите близкого показать нужный пункт."
         }
@@ -218,7 +218,7 @@ ApplicationWindow {
             title: "Что означают кнопки пульта"
             subtitle: "Разберём основные обозначения"
             symbol: "⌘"
-            color: "#E8DEF8"
+            color: "#373044"
             ink: "#4A376B"
             steps: "Важно: у разных пультов Sony кнопки могут выглядеть и располагаться по-разному. Ищите надпись или похожий значок — не обязательно точное место.\n\nPOWER или ⏻ — включает и выключает телевизор.\n\nHOME или значок домика — открывает главное меню телевизора.\n\nСтрелки и OK — помогают выбрать пункт на экране и открыть его.\n\nBACK или RETURN — возвращает на предыдущий экран.\n\nVOL + и VOL − — делают звук громче или тише.\n\nCH или PROG + и − — переключают телеканалы.\n\nINPUT или SOURCE — выбирает подключённое устройство, например HDMI.\n\nMUTING или перечёркнутый динамик — временно выключает звук.\n\nЕсли какой-то кнопки на вашем пульте нет, просто пропустите её. Не нажимайте незнакомые кнопки наугад."
         }
@@ -241,7 +241,7 @@ ApplicationWindow {
 
     header: ToolBar {
         height: 64
-        background: Rectangle { color: "#F7F5FC" }
+        background: Rectangle { color: "#15151D" }
         RowLayout {
             anchors.fill: parent
             anchors.leftMargin: 22
@@ -250,14 +250,14 @@ ApplicationWindow {
                 text: "ТВ помощник"
                 font.pixelSize: 21
                 font.weight: Font.DemiBold
-                color: "#292533"
+                color: "#F4F0FA"
                 Layout.fillWidth: true
             }
             Label {
                 text: "SONY"
                 font.pixelSize: 13
                 font.weight: Font.Bold
-                color: "#6750A4"
+                color: "#B69CFF"
             }
         }
     }
@@ -281,16 +281,16 @@ ApplicationWindow {
                 visible: currentLesson < 0
                 radius: 30
                 gradient: Gradient {
-                    GradientStop { position: 0.0; color: "#E6DDFB" }
-                    GradientStop { position: 0.55; color: "#EDE7FC" }
-                    GradientStop { position: 1.0; color: "#DDEBFA" }
+                    GradientStop { position: 0.0; color: "#30283E" }
+                    GradientStop { position: 0.55; color: "#292435" }
+                    GradientStop { position: 1.0; color: "#222B3A" }
                 }
                 clip: true
 
                 Rectangle {
                     width: 138; height: 138; radius: 69
                     x: parent.width - 92; y: -42
-                    color: "#FFFFFF"; opacity: 0.20
+                    color: "#22232D"; opacity: 0.20
                     SequentialAnimation on scale {
                         loops: Animation.Infinite
                         NumberAnimation { to: 1.12; duration: 2200; easing.type: Easing.InOutSine }
@@ -300,7 +300,7 @@ ApplicationWindow {
                 Rectangle {
                     width: 74; height: 74; radius: 37
                     x: parent.width - 142; y: 112
-                    color: "#B7A2E8"; opacity: 0.22
+                    color: "#B69CFF"; opacity: 0.22
                     SequentialAnimation on rotation {
                         loops: Animation.Infinite
                         NumberAnimation { to: 360; duration: 14000; easing.type: Easing.Linear }
@@ -337,20 +337,20 @@ ApplicationWindow {
 
                     Label {
                         text: "Здравствуйте! ♥"
-                        color: "#332747"
+                        color: "#F5F0FF"
                         font.pixelSize: 29
                         font.weight: Font.Bold
                     }
                     Label {
                         text: "Освоим телевизор спокойно,\nпо одному простому шагу."
-                        color: "#51445F"
+                        color: "#D1C8E0"
                         font.pixelSize: 18
                         wrapMode: Text.WordWrap
                         Layout.fillWidth: true
                     }
                     Label {
                         text: "Не спешите. Всё обязательно получится."
-                        color: "#6750A4"
+                        color: "#B69CFF"
                         font.pixelSize: 14
                         font.weight: Font.Medium
                     }
@@ -366,7 +366,7 @@ ApplicationWindow {
 
                 Label {
                     text: "Выберите, чему хотите научиться"
-                    color: "#292533"
+                    color: "#F4F0FA"
                     font.pixelSize: 21
                     font.weight: Font.Bold
                     Layout.bottomMargin: 2
@@ -392,8 +392,8 @@ ApplicationWindow {
 
                         background: Rectangle {
                             radius: 24
-                            color: "#FFFFFF"
-                            border.color: "#ECE8F2"
+                            color: "#22232D"
+                            border.color: "#353541"
                             border.width: 1
                         }
 
@@ -417,7 +417,7 @@ ApplicationWindow {
                                 spacing: 4
                                 Label {
                                     text: model.title
-                                    color: "#292533"
+                                    color: "#F4F0FA"
                                     font.pixelSize: 17
                                     font.weight: Font.DemiBold
                                     wrapMode: Text.WordWrap
@@ -425,7 +425,7 @@ ApplicationWindow {
                                 }
                                 Label {
                                     text: model.subtitle
-                                    color: "#716B78"
+                                    color: "#B5ADBF"
                                     font.pixelSize: 13
                                     wrapMode: Text.WordWrap
                                     Layout.fillWidth: true
@@ -433,7 +433,7 @@ ApplicationWindow {
                             }
                             Label {
                                 text: "›"
-                                color: "#6750A4"
+                                color: "#B69CFF"
                                 font.pixelSize: 30
                                 Layout.rightMargin: 12
                             }
@@ -445,7 +445,7 @@ ApplicationWindow {
                     Layout.fillWidth: true
                     Layout.preferredHeight: 104
                     radius: 26
-                    color: "#6750A4"
+                    color: "#B69CFF"
                     Layout.topMargin: 4
 
                     RowLayout {
@@ -454,7 +454,7 @@ ApplicationWindow {
                         spacing: 14
                         Label {
                             text: "?"
-                            color: "#FFFFFF"
+                            color: "#22232D"
                             font.pixelSize: 34
                             font.weight: Font.Bold
                         }
@@ -463,13 +463,13 @@ ApplicationWindow {
                             spacing: 3
                             Label {
                                 text: "Нужна помощь?"
-                                color: "#FFFFFF"
+                                color: "#22232D"
                                 font.pixelSize: 18
                                 font.weight: Font.Bold
                             }
                             Label {
                                 text: "Здесь можно спокойно повторить урок."
-                                color: "#F0EAFB"
+                                color: "#E4D9F7"
                                 font.pixelSize: 13
                                 wrapMode: Text.WordWrap
                                 Layout.fillWidth: true
@@ -492,7 +492,7 @@ ApplicationWindow {
                     onClicked: currentLesson = -1
                     contentItem: Label {
                         text: parent.text
-                        color: "#6750A4"
+                        color: "#B69CFF"
                         font.pixelSize: 16
                         font.weight: Font.DemiBold
                         verticalAlignment: Text.AlignVCenter
@@ -502,7 +502,7 @@ ApplicationWindow {
 
                 Label {
                     text: currentLesson >= 0 ? lessons.get(currentLesson).title : ""
-                    color: "#292533"
+                    color: "#F4F0FA"
                     font.pixelSize: 27
                     font.weight: Font.Bold
                     wrapMode: Text.WordWrap
@@ -531,14 +531,14 @@ ApplicationWindow {
                         Layout.fillWidth: true
                         Label {
                             text: "ШАГ " + (currentStep + 1) + " ИЗ " + activeSteps.length
-                            color: "#6750A4"
+                            color: "#B69CFF"
                             font.pixelSize: 13
                             font.weight: Font.Bold
                             Layout.fillWidth: true
                         }
                         Label {
                             text: Math.round((currentStep + 1) / Math.max(1, activeSteps.length) * 100) + "%"
-                            color: "#716B78"
+                            color: "#B5ADBF"
                             font.pixelSize: 13
                             font.weight: Font.DemiBold
                         }
@@ -548,13 +548,13 @@ ApplicationWindow {
                         Layout.fillWidth: true
                         Layout.preferredHeight: 9
                         radius: 5
-                        color: "#E9E3F2"
+                        color: "#343440"
                         clip: true
                         Rectangle {
                             width: parent.width * (currentStep + 1) / Math.max(1, activeSteps.length)
                             height: parent.height
                             radius: 5
-                            color: "#8065C5"
+                            color: "#A88BFF"
                             Behavior on width { NumberAnimation { duration: 300; easing.type: Easing.OutCubic } }
                         }
                     }
@@ -568,7 +568,7 @@ ApplicationWindow {
                     radius: 30
                     color: currentStep < activeSteps.length && stepText.startsWith("Важно:")
                            ? "#FFF2D6" : "#FFFFFF"
-                    border.color: "#EAE4F2"
+                    border.color: "#393744"
                     border.width: 1
                     scale: 1
                     opacity: 1
@@ -604,7 +604,7 @@ ApplicationWindow {
                         Label {
                             Layout.fillWidth: true
                             text: stepText
-                            color: "#393441"
+                            color: "#EEEAF4"
                             font.pixelSize: 20
                             lineHeight: 1.35
                             wrapMode: Text.WordWrap
@@ -615,7 +615,7 @@ ApplicationWindow {
                             text: currentStep === activeSteps.length - 1
                                   ? "Это последний шаг. Вы почти у цели!"
                                   : "Не торопитесь. Когда выполните этот шаг, нажмите «Далее»."
-                            color: "#81798B"
+                            color: "#A79EAF"
                             font.pixelSize: 14
                             wrapMode: Text.WordWrap
                         }
@@ -660,11 +660,11 @@ ApplicationWindow {
                         }
                         background: Rectangle {
                             radius: 20
-                            color: "#6750A4"
+                            color: "#B69CFF"
                         }
                         contentItem: Label {
                             text: parent.text
-                            color: "#FFFFFF"
+                            color: "#22232D"
                             font: parent.font
                             horizontalAlignment: Text.AlignHCenter
                             verticalAlignment: Text.AlignVCenter
@@ -685,11 +685,11 @@ ApplicationWindow {
                     }
                     background: Rectangle {
                         radius: 20
-                        color: "#F0EBF8"
+                        color: "#292633"
                     }
                     contentItem: Label {
                         text: parent.text
-                        color: "#51445F"
+                        color: "#D1C8E0"
                         font: parent.font
                         horizontalAlignment: Text.AlignHCenter
                         verticalAlignment: Text.AlignVCenter
@@ -707,13 +707,14 @@ ApplicationWindow {
         width: Math.min(window.width - 40, 340)
         modal: true
         title: "Отлично! ♥"
+        background: Rectangle { color: "#24232E"; radius: 24; border.color: "#454052" }
         standardButtons: Dialog.Ok
         Label {
             width: parent.width
             text: "Вы молодец! Если получилось не сразу — ничего страшного. Можно попробовать ещё раз."
             wrapMode: Text.WordWrap
             font.pixelSize: 17
-            color: "#393441"
+            color: "#EEEAF4"
         }
     }
 }
